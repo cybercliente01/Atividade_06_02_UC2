@@ -8,7 +8,15 @@ const db = new Client({ // Configura a conexão
 }); // Finaliza a configuração
 async function main() { // Função assíncrona
  try { // Tenta executar a operação
- await db.connect(); // Abre a conexão
+ await db.connect();
+const nome = "Webcam"; // Nome do novo produto
+const preco = 199.90; // Preço unitário
+const estoque = 6; // Quantidade inicial
+await db.query( // Envia o cadastro ao banco
+ "INSERT INTO produtos (nome, preco, estoque) " +
+ "VALUES ($1, $2, $3)", // SQL com parâmetros
+ [nome, preco, estoque]
+);
  const r = await db.query( // Envia SQL ao banco
  "SELECT * FROM produtos ORDER BY id" // Consulta
  ); // Recebe o resultado
