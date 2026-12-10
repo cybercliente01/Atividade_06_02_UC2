@@ -27,4 +27,4 @@ await db.query( // Envia o cadastro ao banco
  await db.end(); // Fecha a conexão
  } // Encerra o tratamento
 } // Encerra a função
-main()
+main();
